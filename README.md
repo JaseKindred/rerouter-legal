@@ -28,10 +28,7 @@ Nothing. It is an optional one-time tip that supports development. Every
 feature is available to everyone, tip or not.
 
 **Do my chats go to a server?**
-Only where you send them. Local models and models on your own Mac keep prompts
-on your devices. If you select a cloud model, that provider receives the
-conversation. If web search is on, your search queries go to the search
-backend. Details are in the privacy policy.
+On-device models run locally. If you select a model on your Mac, the app sends it the prompt over your configured connection. If you select a cloud model, the provider receives the context needed to generate the reply. Built-in web search is optional and may send a generated query or page URL through ReRouter's hosted search service. See the privacy policy for details.
 
 **Where is the privacy policy?**
 [ReRouter Privacy Policy](PRIVACY.md)
