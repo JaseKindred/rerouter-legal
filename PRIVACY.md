@@ -1,12 +1,9 @@
 # ReRouter Privacy Policy
 
-Effective November 13, 2026. ReRouter is developed by Jase Kindred.
+Updated December 4, 2026. ReRouter is developed by Jase Kindred.
 Contact: jasekindred@gmail.com
 
-This policy describes how the ReRouter app handles data. ReRouter has no
-account system and the developer operates no server for the app: conversations
-are stored on your device, and network requests go only to the model, search,
-and download providers you select.
+This policy describes how the ReRouter app handles data. ReRouter does not require a ReRouter account. Chat history is stored on your device. On-device model inference does not send your conversation to an AI provider. Optional features such as web search, cloud models, and model downloads make network requests as described below.
 
 ## Inference and network requests
 
@@ -19,11 +16,15 @@ provider. Configured Mac servers receive the context sent to them, including ena
 attachment text incorporated into prompts. Interactive-answer assessment can make an additional
 request to the selected provider.
 
-Web search sends generated queries to configured backends and fallbacks: SearXNG, Brave, Tavily,
-Exa and DuckDuckGo. SearXNG forwards queries to upstream search engines. Page reading contacts
-publishers directly or uses Tavily extraction when configured. Queries and URLs can reveal sensitive
-information; providers and websites see requests and network metadata. HTTP local-server and
-SearXNG connections do not encrypt content or bearer credentials.
+### Optional web search and page reading
+
+When ReRouter uses built-in hosted search, the app sends a generated search query or a page URL to a ReRouter service hosted on Cloudflare. The service forwards the information needed to fulfill the request to a configured search or extraction provider, such as Parallel, Tavily, or Brave. A generated query can contain details from what you ask. The hosted search service is not a place where your ReRouter chat history is stored or synced by the app.
+
+The production search service has request logging and tracing disabled, and its daily quota counter is currently off. That does not govern what upstream providers retain. [Parallel’s published policy](https://trust.parallel.ai/faq) says it can retain customer data for support and debugging without a fixed deletion date unless a separate retention policy applies. See also the [Tavily privacy policy](https://www.tavily.com/privacy) and the [Brave Search API privacy policy](https://api-dashboard.search.brave.com/app/documentation/general/privacy-policy). To ask about a specific request or request deletion where applicable, contact jasekindred@gmail.com. Avoid including sensitive details in a search query or page URL unless you want them sent to the provider.
+
+Other search configurations may send queries to services such as SearXNG, Brave, Tavily, Exa, or DuckDuckGo. SearXNG can forward queries to upstream search engines. Page reading may contact the publisher directly or use an extraction provider. Services and websites may receive request information and network metadata, and may log or retain information under their own policies and service settings. If a daily hosted-search limit is enabled, the service stores a short-lived request count keyed by an app-supplied device identifier or, if unavailable, by IP address. This counter is separate from query content. ReRouter does not promise zero retention for hosted search.
+
+Keep Web Search set to Off if you do not want automatic web lookups. Selecting an on-device model alone does not disable network features. HTTP local-server and SearXNG connections do not encrypt content or bearer credentials.
 
 For visually useful answers, ReRouter may send a subject-focused photo query to the configured
 web-search backend, with one alternate query when no usable image is found. It may fetch up to
