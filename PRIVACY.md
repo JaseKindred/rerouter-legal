@@ -1,6 +1,6 @@
 # ReRouter Privacy Policy
 
-Updated December 5, 2026. ReRouter is developed by Jase Kindred.
+Updated December 13, 2026. ReRouter is developed by Jase Kindred.
 Contact: jasekindred@gmail.com
 
 This policy describes how the ReRouter app handles data. ReRouter does not require a ReRouter account. Chat history is stored on your device. On-device model inference does not send your conversation to an AI provider. Optional features such as web search, cloud models, and model downloads make network requests as described below.
@@ -8,7 +8,7 @@ This policy describes how the ReRouter app handles data. ReRouter does not requi
 ## Inference and network requests
 
 Selected on-device models run inference on the device after download. Downloads contact Hugging
-Face, delivery infrastructure or runtime publishers, which receive network metadata. Selecting a
+Face, GitHub, delivery infrastructure or runtime publishers, which receive network metadata. Selecting a
 local model does not disable search, page retrieval or model downloads.
 
 OpenRouter receives the conversation context and supported attachments sent to its selected model
@@ -65,7 +65,7 @@ backup; that does not establish the same behavior for other data.
 
 Voice Mode's coordinator requires on-device Apple speech recognition and device support. Recognized
 text becomes model input; cloud-backed responses still send prompt context off the device.
-PocketTTS performs local synthesis after asset download; an AVSpeech implementation is also present.
+Voice Mode speaks with the Gradium Phonon text-to-speech model, which runs on your device after a one-time download from GitHub. Apple's built-in speech synthesizer is a fallback. Spoken conversations use a dedicated on-device model (Qwen 3.8 2B by Empero AI, downloaded from Hugging Face), your selected model, Apple Intelligence, your Mac server, or a cloud model if you chose one. Dictation uses Whisper tiny, downloaded from Hugging Face on first use and run on your device.
 Photos, camera frames and documents can contribute content to the selected model or research
 pipeline. The share extension uses an app-group container. Background audio, Live Activities and
 locked-device behavior require distribution testing.
