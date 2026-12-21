@@ -1,6 +1,6 @@
 # ReRouter Privacy Policy
 
-Updated December 13, 2026. ReRouter is developed by Jase Kindred.
+Updated December 21, 2026. ReRouter is developed by Jase Kindred.
 Contact: jasekindred@gmail.com
 
 This policy describes how the ReRouter app handles data. ReRouter does not require a ReRouter account. Chat history is stored on your device. On-device model inference does not send your conversation to an AI provider. Optional features such as web search, cloud models, and model downloads make network requests as described below.
@@ -22,6 +22,8 @@ When ReRouter uses built-in hosted search, the app sends a generated search quer
 
 The production search service has request logging and tracing disabled, and its daily quota counter is currently off. This does not control what search providers retain or how they use requests. If one provider does not return a usable result, the service may send the same query or URL to another configured provider. Hosted search does not attach your local ReRouter device ID to provider requests, but the query or URL itself may contain identifying details. [Parallel’s published policy](https://trust.parallel.ai/faq) says it can retain customer data for support and debugging without a fixed deletion date unless a separate retention policy applies. [Parallel’s standard customer terms](https://parallel.ai/customer-terms) also permit it to use customer input and output to improve its models under those terms. See the [Tavily privacy policy](https://www.tavily.com/privacy) and the [Brave Search API privacy notice](https://api-dashboard.search.brave.com/documentation/resources/privacy-notice) for their practices. ReRouter does not promise that providers delete requests after answering. To ask about a specific request or request deletion where applicable, contact jasekindred@gmail.com. Avoid including sensitive details in a search query or page URL unless you want them sent to the provider.
 
+If you save a personal Parallel API key and select Parallel as your primary search provider, ReRouter sends generated search queries directly to Parallel. The key is stored in the device Keychain and is sent only to Parallel, never to ReRouter's search proxy. Requests use your Parallel account and are subject to Parallel's billing, retention and privacy terms. Other configured search and fallback routes keep their existing handling; this setting does not change page reading.
+
 Other search configurations may send queries to services such as SearXNG, Brave, Tavily, Exa, or DuckDuckGo. SearXNG can forward queries to upstream search engines. Page reading may contact the publisher directly or use an extraction provider. Services and websites may receive request information and network metadata, and may log or retain information under their own policies and service settings. If a daily hosted-search limit is enabled, the service stores a short-lived request count keyed by an app-supplied device identifier or, if unavailable, by IP address. This counter is separate from query content. ReRouter does not promise zero retention for hosted search.
 
 Keep Web Search set to Off if you do not want automatic web lookups. Selecting an on-device model alone does not disable network features. HTTP local-server and SearXNG connections do not encrypt content or bearer credentials.
@@ -36,6 +38,11 @@ validated image bytes are retained in a bounded, memory-only cache to avoid fetc
 when they display. Photo references and attribution are saved with the conversation; images are
 not sent back as model input. Disabling automatic web search, requesting no web/photos, or using
 an attachment-based task prevents this automatic discovery.
+
+## Photo attachments
+
+ReRouter uses the system photo picker to attach only the items you select. It does not read or
+index the rest of your photo library. You can also paste an image or take one with the camera.
 
 ## Local storage
 
@@ -63,9 +70,29 @@ backup; that does not establish the same behavior for other data.
 
 ## Voice, camera, location and sharing
 
-Voice Mode's coordinator requires on-device Apple speech recognition and device support. Recognized
-text becomes model input; cloud-backed responses still send prompt context off the device.
-Voice Mode speaks with the Gradium Phonon text-to-speech model, which runs on your device after a one-time download from GitHub. Apple's built-in speech synthesizer is a fallback. Spoken conversations use a dedicated on-device model (Qwen 3.8 2B by Empero AI, downloaded from Hugging Face), your selected model, Apple Intelligence, your Mac server, or a cloud model if you chose one. Dictation uses Whisper tiny, downloaded from Hugging Face on first use and run on your device.
+Voice Mode requires on-device Apple speech recognition. On supported devices, it can recheck
+uncertain English words with an installed Apple speech model while the app is in front. This
+check keeps up to two seconds of lead-in and at most fourteen seconds total in memory. It
+discards the audio window when the turn ends, the microphone is muted, the app leaves the
+foreground or the audio connection resets. This check saves no audio files and requires no
+additional downloads. Recent chat names can help the on-device recognizer spell follow-ups.
+Standard Voice Mode uses recognized text as model input; cloud-backed responses still send prompt
+context off the device. Voice Mode speaks with the Gradium Phonon text-to-speech model, which runs on your device after a one-time download from GitHub. Apple's built-in speech synthesizer is a fallback. Spoken conversations use a dedicated on-device model (Qwen 3.8 2B by Empero AI, downloaded from Hugging Face), your selected model, Apple Intelligence, your Mac server, or a cloud model if you chose one. Dictation uses Whisper tiny, downloaded from Hugging Face on first use and run on your device.
+
+Advanced Voice is optional. Installing it downloads pinned model files from Hugging Face.
+While ReRouter is open, the model processes live microphone audio even while speaking. Mute
+stops that input. Speech features, recent chat context and model state stay in memory on the
+device. The app saves the on-device transcript and replies to the current chat under its usual
+history settings. It saves no microphone audio files. Advanced Voice generates replies on
+the device and stops when the app goes into the background.
+
+With Web Search set to Auto or On, Advanced Voice can send search terms based on the
+recognized question and relevant conversation context to the search services described
+above. These terms can include personal details. Reading a page can contact its publisher.
+Microphone audio stays on the device. Turn Web Search off before a conversation
+to prevent these lookups. A later chat turn with a remote model can include this conversation
+history under that model's usual settings.
+
 Photos, camera frames and documents can contribute content to the selected model or research
 pipeline. The share extension uses an app-group container. Background audio, Live Activities and
 locked-device behavior require distribution testing.
@@ -81,6 +108,13 @@ availability/pricing and handles the payment confirmation with Apple. ReRouter v
 the tip transaction on the device; it does not receive card details or send tip transactions to a
 ReRouter server. Tips unlock no features. Apple's handling of account/payment information is subject
 to Apple's terms and privacy practices. TestFlight purchases use Apple's test environment.
+
+## App update check
+
+At most once a day, ReRouter asks Apple's public App Store lookup (`itunes.apple.com`) which version
+is current, so it can mention an update. The request contains ReRouter's app ID and no account, chat
+or device identifier; like any request, it reaches Apple from the device's network address. The
+answer and any dismissal are stored on the device.
 
 ## Diagnostics and limitations
 
