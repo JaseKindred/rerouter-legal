@@ -1,7 +1,7 @@
 # ReRouter — Support
 
-ReRouter is an iOS chat app for AI models that run on your iPhone, on your own
-Mac, or in the cloud with your own key. This page is the support home for the
+ReRouter is a chat app for iPhone and iPad. It uses AI models that run on your
+device, on your own Mac, or in the cloud with your own key. This page is the support home for the
 app. The app itself and its source are not in this repository; this repo holds
 only the public privacy policy and this support page.
 
@@ -20,7 +20,7 @@ on your device.
 
 **Why is a model download so big, or slow the first time?**
 Local models download once from Hugging Face and then run entirely on your
-iPhone, including offline. Bigger models answer better and download slower;
+iPhone or iPad, including offline. Bigger models answer better and download slower;
 the smaller ones are a good first try.
 
 **What does the "Buy me a coffee" tip unlock?**
